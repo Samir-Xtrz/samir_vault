@@ -1,0 +1,408 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samir x Faiz | Optimizer Vault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=Space+Grotesk:wght@400;500;600&family=Rock+Salt&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1415;
+      --paper: #102527;
+      --panel: rgba(19, 40, 42, 0.82);
+      --border: rgba(131, 178, 173, 0.35);
+      --text: #e4f3ef;
+      --muted: #b7cfc8;
+      --accent-1: #7ce7c3;
+      --accent-2: #4bb4a0;
+      --accent-3: #f3d9a4;
+      --shadow: 0 18px 48px rgba(0,0,0,0.55);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(120% 120% at 50% 0%, rgba(42, 104, 96, 0.25), transparent 55%),
+                  radial-gradient(100% 160% at 10% 60%, rgba(25, 52, 51, 0.4), transparent 70%),
+                  linear-gradient(180deg, #0a1415 0%, #0c1a1b 40%, #0b1415 100%);
+      color: var(--text);
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      padding: 32px clamp(18px, 4vw, 48px) 64px;
+      position: relative;
+      overflow-x: hidden;
+    }
+    .bg-video {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      filter: saturate(1.2) brightness(0.9) contrast(1.08);
+      opacity: 0.72;
+      z-index: -2;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(120deg, rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(210deg, rgba(255,255,255,0.02) 1px, transparent 1px),
+        radial-gradient(120% 80% at 40% 20%, rgba(93, 172, 158, 0.12), transparent 45%),
+        radial-gradient(80% 80% at 80% 20%, rgba(42, 104, 96, 0.1), transparent 55%);
+      background-size: 160px 160px;
+      opacity: 0.55;
+      pointer-events: none;
+      mask-image: linear-gradient(to bottom, transparent, rgba(0,0,0,0.35), rgba(0,0,0,0.8));
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .brand .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent-1));
+      box-shadow: 0 0 12px rgba(34,211,238,0.8);
+    }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: linear-gradient(120deg, rgba(243,217,164,0.18), rgba(124,231,195,0.14));
+      color: #0f1919;
+      border: 1px solid rgba(243,217,164,0.45);
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+      transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    }
+    .cta:hover { transform: translateY(-2px) scale(1.01); border-color: rgba(124,231,195,0.55); box-shadow: 0 15px 40px rgba(124,231,195,0.18); }
+    h1 {
+      margin: 0;
+      font-family: 'Chakra Petch', system-ui, sans-serif;
+      font-size: clamp(32px, 6vw, 56px);
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+    .hero-title {
+      font-family: 'Rock Salt', system-ui, sans-serif;
+      font-size: clamp(36px, 6vw, 64px);
+      letter-spacing: 0.02em;
+      line-height: 1.02;
+      text-shadow: 0 10px 40px rgba(0,0,0,0.55);
+    }
+    .byline {
+      margin-top: 4px;
+      font-size: 14px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .muted { color: var(--muted); }
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(260px, 1fr);
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 32px;
+      padding: clamp(18px, 3vw, 28px);
+      min-height: 320px;
+      background: linear-gradient(120deg, rgba(12, 28, 28, 0.55), rgba(12, 34, 36, 0.5));
+      border: 1px solid rgba(131, 178, 173, 0.45);
+      border-radius: 22px;
+      box-shadow: 0 28px 60px rgba(0,0,0,0.55);
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(80% 80% at 20% 20%, rgba(124, 231, 195, 0.06), transparent 55%),
+                  radial-gradient(70% 70% at 80% 10%, rgba(243, 217, 164, 0.05), transparent 60%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .hero > * { position: relative; z-index: 2; }
+    .hero h1 { margin: 0; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .panel {
+      position: relative;
+      padding: 22px clamp(16px, 3vw, 26px) 24px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.06));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(120% 120% at 30% 0%, rgba(124, 231, 195, 0.06), transparent 50%),
+                  radial-gradient(100% 100% at 80% 10%, rgba(243, 217, 164, 0.05), transparent 50%);
+      pointer-events: none;
+    }
+    .card {
+      position: relative;
+      padding: 20px 18px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(131, 178, 173, 0.4);
+      background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(12, 32, 32, 0.35));
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      backdrop-filter: blur(6px);
+      transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(120% 120% at 20% 20%, rgba(124, 231, 195, 0.08), transparent),
+                  radial-gradient(120% 120% at 80% 0%, rgba(243, 217, 164, 0.08), transparent);
+      opacity: 0;
+      transition: opacity 200ms ease;
+      pointer-events: none;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(124, 231, 195, 0.6);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.55);
+    }
+    .card:hover::before { opacity: 1; }
+    .card h2 {
+      margin: 0 0 8px;
+      font-family: 'Chakra Petch', system-ui, sans-serif;
+      font-size: 20px;
+      letter-spacing: -0.01em;
+    }
+    .section-title {
+      margin: 0 0 14px;
+      font-family: 'Chakra Petch', system-ui, sans-serif;
+      letter-spacing: 0.05em;
+      color: var(--accent-1);
+      text-transform: uppercase;
+    }
+    .section-sub {
+      margin: 0 0 18px;
+      color: var(--muted);
+    }
+    .meta { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .chip {
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(124, 231, 195, 0.14);
+      color: #d6f3e8;
+      border: 1px solid rgba(124, 231, 195, 0.35);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(243, 217, 164, 0.6);
+      background: linear-gradient(135deg, rgba(243, 217, 164, 0.9), rgba(124, 231, 195, 0.85));
+      color: #0f1919;
+      text-decoration: none;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+      transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+    }
+    .btn:hover { transform: translateY(-2px); border-color: rgba(124, 231, 195, 0.7); box-shadow: 0 14px 36px rgba(124, 231, 195, 0.25); }
+    .btn span { font-size: 13px; color: #0f1919; font-weight: 700; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border: 1px solid rgba(243, 217, 164, 0.5);
+      border-radius: 999px;
+      background: rgba(243,217,164,0.1);
+      color: var(--muted);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+    .footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
+    @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { header { flex-direction: column; align-items: flex-start; } }
+  </style>
+</head>
+<body>
+  <video class="bg-video" src="dark-magic-skull.mp4" autoplay muted loop playsinline></video>
+
+  <header>
+    <div class="brand"><span class="dot"></span> Samir x Faiz Vault</div>
+    <a class="cta" href="#downloads">Jump to downloads</a>
+  </header>
+
+  <div class="hero">
+    <div style="display:flex; flex-direction:column; align-items:flex-start; gap:6px;">
+      <div class="pill" style="margin-top:2px;">Now Available</div>
+      <h1 class="hero-title">Optimization Packs</h1>
+      <div class="byline">by Samir</div>
+      <a class="btn" href="#downloads" style="margin-top:6px;">Start downloading</a>
+    </div>
+  </div>
+
+  <section class="panel">
+    <h2 class="section-title">The Packs</h2>
+    <p class="section-sub">Every artifact in the vault-downloadable, battle-tested, and wrapped in a stormy emerald shell.</p>
+    <div id="downloads" class="grid">
+      <div class="card">
+        <h2>Optimizer by Samir</h2>
+        <div class="meta">Size: 0.94 MB - ZIP</div>
+        <div class="row">
+          <div class="chip">core</div>
+          <a class="btn" href="Optimizer%20by%20samir.zip" download>
+            Download <span>ZIP</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>cru-1.5.3</h2>
+        <div class="meta">Size: 0.54 MB - ZIP</div>
+        <div class="row">
+          <div class="chip">utility</div>
+          <a class="btn" href="cru-1.5.3.zip" download>
+            Download <span>ZIP</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>geek</h2>
+        <div class="meta">Size: 3.18 MB - ZIP</div>
+        <div class="row">
+          <div class="chip">tools</div>
+          <a class="btn" href="geek.zip" download>
+            Download <span>ZIP</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>potato</h2>
+        <div class="meta">Size: 0.39 MB - ZIP</div>
+        <div class="row">
+          <div class="chip">light</div>
+          <a class="btn" href="potato.zip" download>
+            Download <span>ZIP</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Grand-samir x faiz</h2>
+        <div class="meta">Size: 24.87 MB - ZIP</div>
+        <div class="row">
+          <div class="chip">bundle</div>
+          <a class="btn" href="Grand-samir%20x%20faiz.zip" download>
+            Download <span>ZIP</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Delay fixed</h2>
+        <div class="meta">Size: 33.9 MB - ZIP</div>
+        <div class="row">
+          <div class="chip">patch</div>
+          <a class="btn" href="Delay%20fixed.zip" download>
+            Download <span>ZIP</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Cfg kinda good</h2>
+        <div class="meta">Size: 0.01 MB - ZIP</div>
+        <div class="row">
+          <div class="chip">cfg</div>
+          <a class="btn" href="Cfg%20kinda%20good.zip" download>
+            Download <span>ZIP</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" style="margin-top: 18px;">
+    <h2 class="section-title">Need a tweak?</h2>
+    <p class="section-sub">Ping me on Discord-copy handle and open the profile in one click.</p>
+    <div class="grid">
+      <div class="card" style="grid-column: span 2;">
+        <div class="row" style="margin-bottom: 10px;">
+          <h2 style="margin: 0;">Discord Contact</h2>
+          <div class="chip">contact</div>
+        </div>
+        <div class="row">
+          <a class="btn" data-discord href="#">
+            Connect on Discord <span>@sami.zerorizz</span>
+          </a>
+          <div class="pill" style="background: rgba(243,217,164,0.15); color: var(--text);">Instant DM</div>
+        </div>
+        <div id="toast" class="muted" style="opacity:0; transition: opacity 160ms ease; margin-top: 10px; font-size: 13px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">Tip: keep this folder together so the download buttons point at the zipped packs directly.</div>
+
+  <script>
+    const discordHandle = "sami.zerorizz";
+    const discordUserId = ""; // optional: set your numeric Discord user ID here for a direct profile open
+    const profileUrl = discordUserId ? `https://discord.com/users/${discordUserId}` : "https://discord.com/app";
+
+    const discordBtn = document.querySelector("[data-discord]");
+    const toast = document.getElementById("toast");
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.style.opacity = 1;
+      setTimeout(() => { toast.style.opacity = 0; }, 2200);
+    }
+
+    discordBtn.addEventListener("click", async (event) => {
+      event.preventDefault();
+      try { await navigator.clipboard.writeText(discordHandle); } catch (e) { /* ignore clipboard errors */ }
+      window.open(profileUrl, "_blank");
+      showToast(discordUserId ? "Opening Discord profile and copied handle." : "Copied handle. Add your user ID for direct profile open.");
+    });
+  </script>
+</body>
+</html>
+
+
+
